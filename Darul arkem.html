@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Darul Arkem | School Management System</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts: Inter & Noto for multi-language -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Ethiopic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans Ethiopic', 'Noto Naskh Arabic', sans-serif;
+      background: #f8f7f2;
+      color: #1e3b2f;
+      line-height: 1.6;
+      transition: all 0.3s ease;
+    }
+
+    /* Language direction support */
+    body.rtl {
+      direction: rtl;
+      text-align: right;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      background: #1e3a2f;
+      color: #f7f3e8;
+      padding: 12px 0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      font-size: 2.2rem;
+      color: #e7c27d;
+    }
+
+    .logo-text h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #fef9e7;
+    }
+
+    .logo-text span {
+      font-size: 0.8rem;
+      display: block;
+      color: #d4c099;
+      font-style: italic;
+    }
+
+    .lang-switcher {
+      display: flex;
+      gap: 8px;
+      background: rgba(255,255,255,0.15);
+      padding: 6px 12px;
+      border-radius: 30px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: #ddd;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      transition: 0.3s;
+    }
+
+    .lang-btn.active {
+      background: #e7c27d;
+      color: #1e3a2f;
+      font-weight: 700;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #f3efdf;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+      border-bottom: 2px solid transparent;
+    }
+
+    nav a:hover {
+      border-bottom-color: #e7c27d;
+    }
+
+    .btn-login {
+      background: #e7c27d;
+      color: #1e3a2f;
+      padding: 8px 22px;
+      border-radius: 30px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* Dashboard Layout */
+    .dashboard {
+      display: flex;
+      gap: 24px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    .sidebar {
+      flex: 0 0 260px;
+      background: white;
+      border-radius: 20px;
+      padding: 24px 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+      height: fit-content;
+    }
+
+    .sidebar a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      color: #2e3b2c;
+      text-decoration: none;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .sidebar a.active, .sidebar a:hover {
+      background: #e7f0e4;
+      color: #1e3a2f;
+      font-weight: 600;
+    }
+
+    .main-content {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.04);
+      margin-bottom: 24px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .stat-box {
+      background: #f4f9f2;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .btn {
+      padding: 12px 28px;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: 0.3s;
+    }
+
+    .btn-primary { background: #1e3a2f; color: white; }
+    .btn-primary:hover { background: #2b4b3a; }
+    .btn-gold { background: #e7c27d; color: #1e3a2f; }
+    .btn-outline { border: 2px solid #1e3a2f; background: transparent; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+    }
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid #e0d9c7;
+      text-align: left;
+    }
+    th {
+      background: #f4f1e9;
+    }
+
+    .badge {
+      background: #e7c27d;
+      color: #1e3a2f;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+    }
+
+    footer {
+      background: #1e3a2f;
+      color: #ddd2b0;
+      padding: 30px 0;
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar { flex: 0 0 100%; }
+      nav ul { gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <div class="logo-area">
+        <i class="fas fa-school logo-icon"></i>
+        <div class="logo-text">
+          <h1 id="siteTitle">DARUL ARKEM</h1>
+          <span id="siteSub">School Management System</span>
+        </div>
+      </div>
+      <div class="lang-switcher" id="langSwitcher">
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="om">Afaan</button>
+        <button class="lang-btn" data-lang="am">አማርኛ</button>
+        <button class="lang-btn" data-lang="ar">العربية</button>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#" data-key="navHome">Home</a></li>
+          <li><a href="#" data-key="navAdmissions">Admissions</a></li>
+          <li><a href="#" data-key="navResults">Results</a></li>
+          <li><a href="#" data-key="navFees">Fees</a></li>
+        </ul>
+      </nav>
+      <a href="#" class="btn-login" data-key="loginBtn"><i class="fas fa-user"></i> Portal Login</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Dashboard Section -->
+    <div class="dashboard">
+      <aside class="sidebar">
+        <a href="#" class="active" data-key="menuDashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+        <a href="#" data-key="menuProfile"><i class="fas fa-id-card"></i> Student Profile</a>
+        <a href="#" data-key="menuResults"><i class="fas fa-file-alt"></i> Results & Grades</a>
+        <a href="#" data-key="menuUpload"><i class="fas fa-upload"></i> Document Upload</a>
+        <a href="#" data-key="menuMessages"><i class="fas fa-envelope"></i> Messages</a>
+        <a href="#" data-key="menuPayments"><i class="fas fa-money-check"></i> Payment Verification</a>
+        <a href="#" data-key="menuAttendance"><i class="fas fa-calendar-check"></i> Attendance</a>
+        <a href="#" data-key="menuLibrary"><i class="fas fa-book"></i> Library</a>
+        <a href="#" data-key="menuVirtual"><i class="fas fa-video"></i> Virtual Class</a>
+      </aside>
+
+      <div class="main-content">
+        <!-- Welcome Card -->
+        <div class="card">
+          <h2 data-key="welcomeTitle">Welcome to Darul Arkem School Portal</h2>
+          <p data-key="welcomeMsg">Manage academic records, fees, admissions, and communication seamlessly.</p>
+          <div class="grid-2" style="margin-top:20px;">
+            <div class="stat-box"><i class="fas fa-user-graduate" style="font-size:2rem;"></i><h3>1,240</h3><p data-key="statStudents">Students</p></div>
+            <div class="stat-box"><i class="fas fa-chalkboard-teacher"></i><h3>85</h3><p data-key="statTeachers">Teachers</p></div>
+            <div class="stat-box"><i class="fas fa-check-circle"></i><h3>96%</h3><p data-key="statAttendance">Attendance Rate</p></div>
+            <div class="stat-box"><i class="fas fa-globe"></i><h3>4</h3><p data-key="statLanguages">Languages Supported</p></div>
+          </div>
+        </div>
+
+        <!-- Recent Results & Admission Notice -->
+        <div class="grid-2">
+          <div class="card">
+            <h3 data-key="resultTitle">📊 Recent Results</h3>
+            <table>
+              <tr><th data-key="thSubject">Subject</th><th data-key="thGrade">Grade</th><th data-key="thStatus">Status</th></tr>
+              <tr><td>Quran Recitation</td><td>A+</td><td><span class="badge">Pass</span></td></tr>
+              <tr><td>Tajweed</td><td>A</td><td><span class="badge">Pass</span></td></tr>
+              <tr><td>Islamic Studies</td><td>B+</td><td><span class="badge">Pass</span></td></tr>
+            </table>
+            <button class="btn btn-outline" style="margin-top:12px;" data-key="btnFullResult">View Full Report Card</button>
+          </div>
+          <div class="card">
+            <h3 data-key="admissionTitle">📝 Admission Requirements</h3>
+            <ul style="margin-left:20px; margin-top:12px;">
+              <li data-key="req1">Completed online registration form</li>
+              <li data-key="req2">Proof of previous education (if any)</li>
+              <li data-key="req3">Payment of registration fee</li>
+              <li data-key="req4">Upload payment receipt for verification</li>
+            </ul>
+            <button class="btn btn-gold" style="margin-top:16px;" data-key="btnApply">Apply Now</button>
+          </div>
+        </div>
+
+        <!-- Fee & Payment Verification -->
+        <div class="card">
+          <h3 data-key="feeTitle">💰 Fee Structure & Payment Verification</h3>
+          <p data-key="feeDesc">Registration Fee: <strong>$50</strong> | Monthly Tuition: <strong>$30</strong></p>
+          <div style="display:flex; gap:16px; flex-wrap:wrap; margin-top:16px;">
+            <input type="file" placeholder="Upload Payment Receipt" style="padding:10px; border:1px solid #ccc; border-radius:12px;">
+            <button class="btn btn-primary" data-key="btnUploadReceipt">Upload Receipt</button>
+            <span class="badge" data-key="pendingVerification">Pending Verification</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2025 Darul Arkem Learning Management System | Quran & Islamic Studies</p>
+      <p data-key="footerLang">Available in Afaan Oromoo, አማርኛ, English, العربية</p>
+    </div>
+  </footer>
+
+  <script>
+    // Multi-language data object
+    const translations = {
+      en: {
+        siteTitle: "DARUL ARKEM",
+        siteSub: "School Management System",
+        navHome: "Home",
+        navAdmissions: "Admissions",
+        navResults: "Results",
+        navFees: "Fees",
+        loginBtn: "Portal Login",
+        menuDashboard: "Dashboard",
+        menuProfile: "Student Profile",
+        menuResults: "Results & Grades",
+        menuUpload: "Document Upload",
+        menuMessages: "Messages",
+        menuPayments: "Payment Verification",
+        menuAttendance: "Attendance",
+        menuLibrary: "Library",
+        menuVirtual: "Virtual Class",
+        welcomeTitle: "Welcome to Darul Arkem School Portal",
+        welcomeMsg: "Manage academic records, fees, admissions, and communication seamlessly.",
+        statStudents: "Students",
+        statTeachers: "Teachers",
+        statAttendance: "Attendance Rate",
+        statLanguages: "Languages Supported",
+        resultTitle: "📊 Recent Results",
+        thSubject: "Subject",
+        thGrade: "Grade",
+        thStatus: "Status",
+        btnFullResult: "View Full Report Card",
+        admissionTitle: "📝 Admission Requirements",
+        req1: "Completed online registration form",
+        req2: "Proof of previous education (if any)",
+        req3: "Payment of registration fee",
+        req4: "Upload payment receipt for verification",
+        btnApply: "Apply Now",
+        feeTitle: "💰 Fee Structure & Payment Verification",
+        feeDesc: "Registration Fee: $50 | Monthly Tuition: $30",
+        btnUploadReceipt: "Upload Receipt",
+        pendingVerification: "Pending Verification",
+        footerLang: "Available in Afaan Oromoo, አማርኛ, English, العربية"
+      },
+      om: {
+        siteTitle: "DARUL ARKEM",
+        siteSub: "Sirna Bulchiinsa Mana Barumsa",
+        navHome: "Mana",
+        navAdmissions: "Galmee",
+        navResults: "Bu'aa",
+        navFees: "Kaffaltii",
+        loginBtn: "Seensa Portalii",
+        menuDashboard: "Dashboard",
+        menuProfile: "Profaayilii Barataa",
+        menuResults: "Bu'aa & Sadarkaa",
+        menuUpload: "Galmee Olkaa'uu",
+        menuMessages: "Ergaa",
+        menuPayments: "Mirkaneessa Kaffaltii",
+        menuAttendance: "Argama",
+        menuLibrary: "Mana Kitaabaa",
+        menuVirtual: "Killasa Vaartiiwaalii",
+        welcomeTitle: "Baga nagaan dhufte Portalii Mana Barumsa Darul Arkem",
+        welcomeMsg: "Rikoodii barnootaa, kaffaltii, galmee fi quunnamtii sirriitti bulchi.",
+        statStudents: "Barattoota",
+        statTeachers: "Barsiisota",
+        statAttendance: "Sadarkaa Argama",
+        statLanguages: "Afaanota Deeggaraman",
+        resultTitle: "📊 Bu'aa Dhiyoo",
+        thSubject: "Barnoota",
+        thGrade: "Sadarkaa",
+        thStatus: "Haala",
+        btnFullResult: "Kaardii Bu'aa Guutuu Ilaali",
+        admissionTitle: "📝 Ulaagaa Galmee",
+        req1: "Unka galmee online guutame",
+        req2: "Ragaa barnoota duraa (yoo jiraate)",
+        req3: "Kaffaltii galmee",
+        req4: "Ragaa kaffaltii olkaa'uu mirkaneessuuf",
+        btnApply: "Amma Galmaa'i",
+        feeTitle: "💰 Caasaa Kaffaltii & Mirkaneessa",
+        feeDesc: "Kaffaltii Galmee: $50 | Ji'aan: $30",
+        btnUploadReceipt: "Ragaa Olkaa'i",
+        pendingVerification: "Mirkaneessa Eeggataa",
+        footerLang: "Afaan Oromoo, አማርኛ, English, Arabic ni jira"
+      },
+      am: {
+        siteTitle: "ዳሩል አርከም",
+        siteSub: "የትምህርት አስተዳደር ሲስተም",
+        navHome: "መነሻ",
+        navAdmissions: "ምዝገባ",
+        navResults: "ውጤቶች",
+        navFees: "ክፍያ",
+        loginBtn: "ፖርታል ግባ",
+        menuDashboard: "ዳሽቦርድ",
+        menuProfile: "የተማሪ መገለጫ",
+        menuResults: "ውጤቶች እና ደረጃዎች",
+        menuUpload: "ሰነድ ጫን",
+        menuMessages: "መልዕክቶች",
+        menuPayments: "የክፍያ ማረጋገጫ",
+        menuAttendance: "መገኘት",
+        menuLibrary: "ቤተ መጻሕፍት",
+        menuVirtual: "ቨርቹዋል ክፍል",
+        welcomeTitle: "ወደ ዳሩል አርከም ትምህርት ፖርታል እንኳን ደህና መጡ",
+        welcomeMsg: "የትምህርት ሪኮርዶችን፣ ክፍያዎችን፣ ምዝገባዎችን እና ግንኙነቶችን በቀላሉ ያስተዳድሩ።",
+        statStudents: "ተማሪዎች",
+        statTeachers: "መምህራን",
+        statAttendance: "የመገኘት መጠን",
+        statLanguages: "የሚደገፉ ቋንቋዎች",
+        resultTitle: "📊 የቅርብ ጊዜ ውጤቶች",
+        thSubject: "ትምህርት",
+        thGrade: "ደረጃ",
+        thStatus: "ሁኔታ",
+        btnFullResult: "ሙሉ የውጤት ካርድ ይመልከቱ",
+        admissionTitle: "📝 የምዝገባ መስፈርቶች",
+        req1: "የተሟላ የመስመር ላይ ምዝገባ ቅጽ",
+        req2: "የቀድሞ ትምህርት ማረጋገጫ (ካለ)",
+        req3: "የምዝገባ ክፍያ መክፈል",
+        req4: "የክፍያ ደረሰኝ ለማረጋገጫ ይጫኑ",
+        btnApply: "አሁን ያመልክቱ",
+        feeTitle: "💰 የክፍያ መዋቅር እና የክፍያ ማረጋገጫ",
+        feeDesc: "የምዝገባ ክፍያ፦ $50 | ወርሃዊ ትምህርት ክፍያ፦ $30",
+        btnUploadReceipt: "ደረሰኝ ጫን",
+        pendingVerification: "ማረጋገጫ በመጠበቅ ላይ",
+        footerLang: "በአፋን ኦሮሞ፣ አማርኛ፣ እንግሊዝኛ፣ አረብኛ ይገኛል"
+      },
+      ar: {
+        siteTitle: "دار الأرقم",
+        siteSub: "نظام إدارة المدرسة",
+        navHome: "الرئيسية",
+        navAdmissions: "التسجيل",
+        navResults: "النتائج",
+        navFees: "الرسوم",
+        loginBtn: "تسجيل الدخول",
+        menuDashboard: "لوحة التحكم",
+        menuProfile: "ملف الطالب",
+        menuResults: "النتائج والدرجات",
+        menuUpload: "رفع المستندات",
+        menuMessages: "الرسائل",
+        menuPayments: "التحقق من الدفع",
+        menuAttendance: "الحضور",
+        menuLibrary: "المكتبة",
+        menuVirtual: "الفصل الافتراضي",
+        welcomeTitle: "مرحباً بكم في بوابة مدرسة دار الأرقم",
+        welcomeMsg: "إدارة السجلات الأكاديمية والرسوم والتسجيل والتواصل بسلاسة.",
+        statStudents: "الطلاب",
+        statTeachers: "المعلمون",
+        statAttendance: "نسبة الحضور",
+        statLanguages: "اللغات المدعومة",
+        resultTitle: "📊 أحدث النتائج",
+        thSubject: "المادة",
+        thGrade: "الدرجة",
+        thStatus: "الحالة",
+        btnFullResult: "عرض كشف الدرجات الكامل",
+        admissionTitle: "📝 شروط القبول",
+        req1: "استمارة التسجيل الإلكترونية مكتملة",
+        req2: "إثبات التعليم السابق (إن وجد)",
+        req3: "دفع رسوم التسجيل",
+        req4: "رفع إيصال الدفع للتحقق",
+        btnApply: "قدم الآن",
+        feeTitle: "💰 هيكل الرسوم والتحقق من الدفع",
+        feeDesc: "رسوم التسجيل: $50 | الرسوم الشهرية: $30",
+        btnUploadReceipt: "رفع الإيصال",
+        pendingVerification: "في انتظار التحقق",
+        footerLang: "متوفر باللغات الأورومية، الأمهرية، الإنجليزية، العربية"
+      }
+    };
+
+    function applyLanguage(lang) {
+      const data = translations[lang];
+      if (!data) return;
+      
+      // Update direction for Arabic
+      if (lang === 'ar') {
+        document.body.classList.add('rtl');
+      } else {
+        document.body.classList.remove('rtl');
+      }
+
+      // Update all elements with data-key attribute
+      document.querySelectorAll('[data-key]').forEach(el => {
+        const key = el.getAttribute('data-key');
+        if (data[key]) {
+          el.textContent = data[key];
+        }
+      });
+
+      // Update active button
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.getAttribute('data-lang') === lang) {
+          btn.classList.add('active');
+        }
+      });
+
+      // Store preference
+      localStorage.setItem('darul-arkem-lang', lang);
+    }
+
+    // Language switcher event
+    document.getElementById('langSwitcher').addEventListener('click', (e) => {
+      if (e.target.classList.contains('lang-btn')) {
+        const lang = e.target.getAttribute('data-lang');
+        applyLanguage(lang);
+      }
+    });
+
+    // Load saved language or default English
+    document.addEventListener('DOMContentLoaded', () => {
+      const savedLang = localStorage.getItem('darul-arkem-lang') || 'en';
+      applyLanguage(savedLang);
+    });
+
+    // Simulate form interactions (non-functional but present)
+    document.querySelectorAll('.btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        alert('This is a demo prototype. Functionality will be implemented in the full system.');
+      });
+    });
+  </script>
+</body>
+</html>
